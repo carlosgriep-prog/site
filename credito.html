@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENAI | Créditos - Equipe de Desenvolvimento</title>
+    <!-- Fontes e ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fb;
+            color: #1e2b3c;
+            line-height: 1.5;
+        }
+
+        /* Cabeçalho estilo SENAI - DISPLAY FLEX MELHORADO */
+        .header {
+            background: linear-gradient(135deg, #003366 0%, #002244 100%);
+            color: white;
+            padding: 1.2rem 0;
+            border-bottom: 4px solid #e63946;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .header-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* LOGO SENAI - ESTILO FLEX DESTACADO */
+        .logo-senai {
+            width: 85px;
+            height: 85px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 12px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .logo-senai:hover {
+            transform: scale(1.05);
+            border-color: #e63946;
+            background: rgba(255,255,255,0.25);
+        }
+
+        .logo-senai img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .logo-senai i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        /* TÍTULO DA BANCADA */
+        .titulo-bancada {
+            text-align: left;
+        }
+
+        .titulo-bancada strong {
+            font-weight: 700;
+            display: block;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .titulo-bancada span {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        /* LOGO FESTO - ESTILO FLEX DESTACADO */
+        .logo-festo {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .logo-festo:hover {
+            transform: scale(1.05) rotate(5deg);
+            border-color: #e63946;
+            background: rgba(255,255,255,0.25);
+        }
+
+        .logo-festo i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .logo-festo img {
+            width: 60%;
+            height: 60%;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Menu de navegação */
+        .nav-bar {
+            background-color: #002b4d;
+            border-bottom: 1px solid #114477;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-menu {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            gap: 0.25rem;
+        }
+
+        .nav-item {
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            color: #e0e9f5;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 3px solid transparent;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .nav-item i {
+            margin-right: 8px;
+            color: #66b0ff;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: white;
+            border-bottom-color: #e63946;
+            background-color: rgba(255,255,255,0.05);
+        }
+
+        .nav-item.active {
+            border-bottom-color: #e63946;
+            background-color: rgba(230, 57, 70, 0.15);
+        }
+
+        /* Container principal */
+        .main-container {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Área de conteúdo principal */
+        .content-area {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,40,80,0.08);
+            border: 1px solid #e6ecf2;
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #003366;
+            margin-bottom: 0.5rem;
+            border-left: 8px solid #e63946;
+            padding-left: 1.2rem;
+        }
+
+        .page-subtitle {
+            color: #e63946;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grid de créditos - MELHORADO */
+        .creditos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .credito-card {
+            background: #f9fcff;
+            border-radius: 24px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .credito-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 35px rgba(0,51,102,0.15);
+            border-color: #e63946;
+        }
+
+        /* CONTAINER DA IMAGEM - PERFEITAMENTE ALINHADO */
+        .avatar-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem auto;
+            border-radius: 50%;
+            overflow: hidden;
+            background: linear-gradient(135deg, #003366 0%, #e63946 100%);
+            padding: 4px;
+            box-shadow: 0 8px 20px rgba(0,51,102,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .credito-card:hover .avatar-container {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(230,57,70,0.3);
+        }
+
+        .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background-color: #f0f4fa;
+            display: block;
+        }
+
+        /* Fallback para imagem não carregada */
+        .avatar-placeholder-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #003366, #002244);
+            color: white;
+            font-size: 4rem;
+            border-radius: 50%;
+        }
+
+        .credito-card h3 {
+            color: #003366;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .funcao {
+            display: inline-block;
+            background: #e63946;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.8rem 0;
+        }
+
+        .credito-card p {
+            color: #4a5b6e;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-top: 0.8rem;
+        }
+
+        /* Lista detalhada da equipe */
+        .equipe-lista {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .equipe-lista li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            background: #f9fcff;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+            border: 1px solid #e6ecf2;
+        }
+
+        .equipe-lista li:hover {
+            transform: translateX(5px);
+            background: white;
+            border-color: #e63946;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .avatar-mini {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #003366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-mini img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar-mini i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .equipe-lista li div:last-child {
+            flex: 1;
+        }
+
+        .equipe-lista strong {
+            color: #003366;
+            font-size: 1.05rem;
+        }
+
+        /* Agradecimentos */
+        .agradecimentos {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-radius: 24px;
+            margin-top: 2rem;
+        }
+
+        /* Botão topo */
+        .btn-topo {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #e63946;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .btn-topo:hover {
+            background-color: #003366;
+            transform: scale(1.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: #002244;
+            color: #a3c2e0;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 4px solid #e63946;
+            text-align: center;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .creditos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .avatar-container {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .equipe-lista li {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            
+            .avatar-mini {
+                width: 80px;
+                height: 80px;
+            }
+
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-area {
+                justify-content: center;
+            }
+
+            .titulo-bancada {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .titulo-bancada strong {
+                font-size: 1.3rem;
+            }
+            
+            .logo-senai, .logo-festo {
+                width: 65px;
+                height: 65px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <!-- LOGO SENAI COM DISPLAY FLEX -->
+                <div class="logo-senai">
+                    <img src="senai-768x432.jpeg" 
+                         alt="Logo SENAI" 
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-school\'></i>'">
+                </div>
+                
+                <!-- TÍTULO DA BANCADA -->
+                <div class="titulo-bancada">
+                    <strong>Bancada Festo OSR241T</strong>
+                    <span>Automação com ESP32</span>
+                </div>
+            </div>
+            
+            <!-- LOGO FESTO COM DISPLAY FLEX -->
+            <div class="logo-festo">
+                <img src="festo-logo.png" 
+                     alt="Logo Festo" 
+                     onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-industry\'></i>'">
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-bar">
+        <ul class="nav-menu">
+            <li class="nav-item" onclick="location.href='index.html'"><i class="fas fa-home"></i> Início</li>
+            <li class="nav-item" onclick="location.href='estrutura.html'"><i class="fas fa-cogs"></i> Estrutura e Função</li>
+            <li class="nav-item" onclick="location.href='io.html'"><i class="fas fa-list"></i> Lista de entradas e saídas</li>
+            <li class="nav-item active"><i class="fas fa-star"></i> Créditos</li>
+        </ul>
+    </nav>
+
+    <main class="main-container">
+        <section class="content-area">
+            <h1 class="page-title">Créditos</h1>
+            <div class="page-subtitle">
+                <i class="fas fa-star"></i> Equipe de desenvolvimento do projeto
+            </div>
+
+            <div class="creditos-grid">
+                <!-- Carlos Henrique -->
+                <div class="credito-card">
+                    <div class="avatar-container">
+                        <img class="avatar-image" 
+                             src="b80a14cc-2225-46c8-9886-540e3e0b15e6.jpg" 
+                             alt="Carlos Henrique de Oliveira Griep"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'avatar-placeholder-fallback\'><i class=\'fas fa-user-graduate\'></i></div>'">
+                    </div>
+                    <h3>Carlos Henrique<br />de Oliveira Griep</h3>
+                    <div class="funcao">Lógica de Programação ESP32</div>
+                    <p>
+                        Responsável pela implementação do código de controle e sequenciamento
+                        dos atuadores pneumáticos.
+                    </p>
+                </div>
+
+                <!-- Lucas Barros -->
+                <div class="credito-card">
+                    <div class="avatar-container">
+                        <img class="avatar-image" 
+                             src="b42c0268-364a-4a16-a659-9d58090efb91.jpg" 
+                             alt="Lucas Barros da Silva"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'avatar-placeholder-fallback\'><i class=\'fas fa-user-graduate\'></i></div>'">
+                    </div>
+                    <h3>Lucas Barros<br />da Silva</h3>
+                    <div class="funcao">Integração de Hardware</div>
+                    <p>
+                        Responsável pela conexão dos sensores, atuadores e shield de relés com
+                        o ESP32.
+                    </p>
+                </div>
+
+                <!-- Matheus Sanche -->
+                <div class="credito-card">
+                    <div class="avatar-container">
+                        <img class="avatar-image" 
+                             src="WhatsApp Image 2026-03-19 at 10.24.19.jpeg" 
+                             alt="Matheus Guilherme Santos Sanche"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'avatar-placeholder-fallback\'><i class=\'fas fa-user-graduate\'></i></div>'">
+                    </div>
+                    <h3>Matheus Guilherme<br />Santos Sanche</h3>
+                    <div class="funcao">Desenvolvimento IHM Web</div>
+                    <p>
+                        Responsável pela interface web para monitoramento e controle da
+                        bancada via Wi-Fi.
+                    </p>
+                </div>
+
+                <!-- Christian Pereira -->
+                <div class="credito-card">
+                    <div class="avatar-container">
+                        <img class="avatar-image" 
+                             src="fcb802f1-7a72-4d21-9b68-4ce0f598aec8.jpg" 
+                             alt="Christian Pereira da Silva"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'avatar-placeholder-fallback\'><i class=\'fas fa-user-graduate\'></i></div>'">
+                    </div>
+                    <h3>Christian Pereira<br />da Silva</h3>
+                    <div class="funcao">Documentação e Testes</div>
+                    <p>
+                        Responsável pela documentação técnica, manuais e validação dos testes
+                        da bancada.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Lista detalhada da equipe COM IMAGENS MINIATURAS -->
+            <h2 style="color: #003366; margin: 2rem 0 1rem;">👥 Membros da Equipe</h2>
+            <ul class="equipe-lista">
+                <li>
+                    <div class="avatar-mini">
+                        <img src="b80a14cc-2225-46c8-9886-540e3e0b15e6.jpg" 
+                             alt="Carlos"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-user\'></i>'">
+                    </div>
+                    <div>
+                        <strong>Carlos Henrique de Oliveira Griep</strong> - Programação ESP32 (C++ / Arduino IDE)
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.3rem">
+                            Responsável pela lógica de automação e sequenciamento dos cilindros
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <div class="avatar-mini">
+                        <img src="b42c0268-364a-4a16-a659-9d58090efb91.jpg" 
+                             alt="Lucas"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-user\'></i>'">
+                    </div>
+                    <div>
+                        <strong>Lucas Barros da Silva</strong> - Hardware e Conexões
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.3rem">
+                            Responsável pela montagem elétrica e integração dos sensores/atuadores
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <div class="avatar-mini">
+                        <img src="WhatsApp Image 2026-03-19 at 10.24.19.jpeg" 
+                             alt="Matheus"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-user\'></i>'">
+                    </div>
+                    <div>
+                        <strong>Matheus Guilherme Santos Sanche</strong> - Interface Web (IHM)
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.3rem">
+                            Responsável pelo dashboard web e comunicação Wi-Fi do ESP32
+                        </p>
+                    </div>
+                </li>
+                <li>
+                    <div class="avatar-mini">
+                        <img src="fcb802f1-7a72-4d21-9b68-4ce0f598aec8.jpg" 
+                             alt="Christian"
+                             onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-user\'></i>'">
+                    </div>
+                    <div>
+                        <strong>Christian Pereira da Silva</strong> - Documentação e Testes
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.3rem">
+                            Responsável pelos manuais, relatórios e validação dos testes
+                        </p>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Instrutor -->
+            <div style="background: linear-gradient(135deg, #003366 0%, #002244 100%); color: white; padding: 2rem; border-radius: 20px; margin: 2rem 0; text-align: center;">
+                <i class="fas fa-chalkboard-teacher" style="font-size: 3rem; color: #e63946; margin-bottom: 1rem;"></i>
+                <h3 style="color: white; margin-bottom: 0.5rem;">Instrutor Responsável</h3>
+                <p style="font-size: 1.3rem; font-weight: 600;">Prof. Elvis Tamagno</p>
+                <p style="opacity: 0.9;">Técnico em Desenvolvimento de Sistemas | CREA: 123456-7</p>
+            </div>
+
+            <!-- Agradecimentos -->
+            <div class="agradecimentos">
+                <i class="fas fa-heart" style="color: #e63946; font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3 style="color: #003366; margin-bottom: 1rem;">Agradecimentos especiais</h3>
+                <p style="font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                    À coordenação do SENAI pela infraestrutura e suporte técnico, à Festo Didactic pela bancada de ensino, e a todos que contribuíram para a realização deste projeto.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div style="max-width: 1300px; margin: 0 auto;">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;"><i class="fas fa-graduation-cap"></i> SENAI - Serviço Nacional de Aprendizagem Industrial</p>
+            <p>Bancada Didática Festo OSR241T | Versão 2.0 - Controlador ESP32</p>
+            <p style="margin-top: 1rem; opacity: 0.7;">© 2024 - Todos os direitos reservados</p>
+        </div>
+    </footer>
+
+    <script>
+        // Botão de voltar ao topo
+        function voltarAoTopo() {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Adiciona botão de voltar ao topo
+        window.addEventListener("scroll", function() {
+            let btnTopo = document.querySelector(".btn-topo");
+            if (!btnTopo) {
+                btnTopo = document.createElement("button");
+                btnTopo.innerHTML = '<i class="fas fa-arrow-up"></i>';
+                btnTopo.className = "btn-topo";
+                btnTopo.onclick = voltarAoTopo;
+                document.body.appendChild(btnTopo);
+            }
+            
+            if (window.scrollY > 300) {
+                btnTopo.style.display = "block";
+            } else {
+                btnTopo.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>
